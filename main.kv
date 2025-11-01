@@ -1,0 +1,532 @@
+BoxLayout:
+    orientation: "vertical"
+    md_bg_color: "#E8E8E8"
+
+    # Top App Bar
+    MDTopAppBar:
+        type: "small"
+        md_bg_color: "#A31D1D"
+        size_hint_y: None
+        height: dp(64)
+
+        MDTopAppBarTitle:
+            text: "RETAIL STORE MANAGER"
+            halign: "center"
+            bold: True
+            font_size: "22sp"
+
+        MDTopAppBarTrailingButtonContainer:
+            MDActionTopAppBarButton:
+                icon: "logout"
+                theme_icon_color: "Custom"
+                icon_color: 1, 1, 1, 1
+
+    # Session Bar
+    MDBoxLayout:
+        size_hint_y: None
+        height: dp(36)
+        md_bg_color: "#889E73"
+        padding: dp(16), 0
+
+        MDLabel:
+            id: user_info_label
+            text: "Logged in as: admin (Owner)"
+            theme_text_color: "Custom"
+            text_color: 1, 1, 1, 1
+            size_hint_x: 0.5
+            font_size: "15sp"
+
+        MDLabel:
+            id: session_time_label
+            text: "Session: 0:00:00"
+            theme_text_color: "Custom"
+            text_color: 1, 1, 1, 1
+            halign: "right"
+            size_hint_x: 0.5
+            font_size: "15sp"
+
+    # Stats Cards Row
+    MDBoxLayout:
+        size_hint_y: None
+        height: dp(110)
+        padding: dp(12), dp(12), dp(12), dp(6)
+        spacing: dp(12)
+
+        # Total Sales Card
+        MDCard:
+            md_bg_color: "#889E73"
+            radius: [4, 4, 4, 4]
+            padding: dp(12)
+
+            MDBoxLayout:
+                orientation: "vertical"
+                spacing: dp(4)
+
+                MDLabel:
+                    text: "TOTAL SALES"
+                    halign: "center"
+                    theme_text_color: "Custom"
+                    text_color: 1, 1, 1, 1
+                    bold: True
+                    font_size: "15sp"
+                    size_hint_y: 0.35
+
+                MDLabel:
+                    id: total_sales_label
+                    text: "₱75.00"
+                    halign: "center"
+                    theme_text_color: "Custom"
+                    text_color: 1, 1, 1, 1
+                    font_size: "32sp"
+                    bold: True
+                    size_hint_y: 0.65
+
+        # Cost of Goods Sold Card
+        MDCard:
+            md_bg_color: "#889E73"
+            radius: [4, 4, 4, 4]
+            padding: dp(12)
+
+            MDBoxLayout:
+                orientation: "vertical"
+                spacing: dp(4)
+
+                MDLabel:
+                    text: "COST OF GOODS SOLD"
+                    halign: "center"
+                    theme_text_color: "Custom"
+                    text_color: 1, 1, 1, 1
+                    bold: True
+                    font_size: "15sp"
+                    size_hint_y: 0.35
+
+                MDLabel:
+                    id: cost_of_goods_sold_label
+                    text: "₱60.00"
+                    halign: "center"
+                    theme_text_color: "Custom"
+                    text_color: 1, 1, 1, 1
+                    font_size: "32sp"
+                    bold: True
+                    size_hint_y: 0.65
+
+        # Gross Profit Card
+        MDCard:
+            md_bg_color: "#889E73"
+            radius: [4, 4, 4, 4]
+            padding: dp(12)
+
+            MDBoxLayout:
+                orientation: "vertical"
+                spacing: dp(4)
+
+                MDLabel:
+                    text: "GROSS PROFIT"
+                    halign: "center"
+                    theme_text_color: "Custom"
+                    text_color: 1, 1, 1, 1
+                    bold: True
+                    font_size: "15sp"
+                    size_hint_y: 0.35
+
+                MDLabel:
+                    id: gross_profit_label
+                    text: "₱15.00"
+                    halign: "center"
+                    theme_text_color: "Custom"
+                    text_color: 1, 1, 1, 1
+                    font_size: "32sp"
+                    bold: True
+                    size_hint_y: 0.65
+
+        # Low Stock Items Card
+        MDCard:
+            md_bg_color: "#6D2323"
+            radius: [4, 4, 4, 4]
+            padding: dp(12)
+
+            MDBoxLayout:
+                orientation: "vertical"
+                spacing: dp(4)
+
+                MDLabel:
+                    text: "LOW STOCK ITEMS"
+                    halign: "center"
+                    theme_text_color: "Custom"
+                    text_color: 1, 1, 1, 1
+                    bold: True
+                    font_size: "15sp"
+                    size_hint_y: 0.35
+
+                MDLabel:
+                    id: low_stock_label
+                    text: "0"
+                    halign: "center"
+                    theme_text_color: "Custom"
+                    text_color: 1, 1, 1, 1
+                    font_size: "32sp"
+                    bold: True
+                    size_hint_y: 0.65
+
+    # Navigation Buttons Row
+    MDBoxLayout:
+        size_hint_y: None
+        height: dp(50)
+        padding: dp(12), 0, dp(12), dp(6)
+        spacing: dp(12)
+
+        MDButton:
+            style: "filled"
+            theme_bg_color: "Custom"
+            md_bg_color: "#C0C0C0"
+            radius: [4, 4, 4, 4]
+            disabled: True
+            theme_width: "Custom"
+            size_hint_x: 1
+
+            MDButtonText:
+                text: "POINT OF SALE"
+                theme_text_color: "Custom"
+                text_color: 0.4, 0.4, 0.4, 1
+                font_size: sp(14) if root.width > 1200 else sp(12)
+                bold: True
+                pos_hint: {"center_x": 0.5, "center_y": 0.5}
+
+        MDButton:
+            id: inventory_button
+            style: "filled"
+            theme_bg_color: "Custom"
+            md_bg_color: "#A31D1D"
+            radius: [4, 4, 4, 4]
+            on_release: app.navigate_to("inventory")
+            theme_width: "Custom"
+            size_hint_x: 1
+
+            MDButtonText:
+                text: "INVENTORY"
+                theme_text_color: "Custom"
+                text_color: 1, 1, 1, 1
+                font_size: sp(14) if root.width > 1200 else sp(12)
+                bold: True
+                pos_hint: {"center_x": 0.5, "center_y": 0.5}
+
+        MDButton:
+            id: transactions_button
+            style: "filled"
+            theme_bg_color: "Custom"
+            md_bg_color: "#A31D1D"
+            radius: [4, 4, 4, 4]
+            on_release: app.navigate_to("transactions")
+            theme_width: "Custom"
+            size_hint_x: 1
+
+            MDButtonText:
+                text: "TRANSACTIONS"
+                theme_text_color: "Custom"
+                text_color: 1, 1, 1, 1
+                font_size: sp(14) if root.width > 1200 else sp(12)
+                bold: True
+                pos_hint: {"center_x": 0.5, "center_y": 0.5}
+
+        MDButton:
+            id: payments_button
+            style: "filled"
+            theme_bg_color: "Custom"
+            md_bg_color: "#A31D1D"
+            radius: [4, 4, 4, 4]
+            on_release: app.navigate_to("payments")
+            theme_width: "Custom"
+            size_hint_x: 1
+
+            MDButtonText:
+                text: "PAYMENTS"
+                theme_text_color: "Custom"
+                text_color: 1, 1, 1, 1
+                font_size: sp(14) if root.width > 1200 else sp(12)
+                bold: True
+                pos_hint: {"center_x": 0.5, "center_y": 0.5}
+
+        MDButton:
+            id: reports_button
+            style: "filled"
+            theme_bg_color: "Custom"
+            md_bg_color: "#A31D1D"
+            radius: [4, 4, 4, 4]
+            on_release: app.navigate_to("reports")
+            theme_width: "Custom"
+            size_hint_x: 1
+
+            MDButtonText:
+                text: "REPORTS"
+                theme_text_color: "Custom"
+                text_color: 1, 1, 1, 1
+                font_size: sp(14) if root.width > 1200 else sp(12)
+                bold: True
+                pos_hint: {"center_x": 0.5, "center_y": 0.5}
+
+        MDButton:
+            id: user_management_button
+            style: "filled"
+            theme_bg_color: "Custom"
+            md_bg_color: "#A31D1D"
+            radius: [4, 4, 4, 4]
+            on_release: app.navigate_to("users")
+            theme_width: "Custom"
+            size_hint_x: 1
+
+            MDButtonText:
+                text: "USERS"
+                theme_text_color: "Custom"
+                text_color: 1, 1, 1, 1
+                font_size: sp(14) if root.width > 1200 else sp(12)
+                bold: True
+                pos_hint: {"center_x": 0.5, "center_y": 0.5}
+
+    # Main Content Area
+    MDBoxLayout:
+        padding: dp(12)
+        spacing: dp(12)
+
+        # Left Panel - Categories
+        MDCard:
+            size_hint_x: 0.15
+            md_bg_color: "#A31D1D"
+            radius: [6, 6, 6, 6]
+            padding: dp(12)
+
+            MDBoxLayout:
+                orientation: "vertical"
+                spacing: dp(12)
+
+                MDLabel:
+                    text: "Categories"
+                    halign: "center"
+                    valign: "middle"
+                    theme_text_color: "Custom"
+                    text_color: "#D4AF37"
+                    font_size: "22sp"
+                    size_hint_y: None
+                    height: dp(50)
+
+                MDScrollView:
+                    MDBoxLayout:
+                        id: dynamic_categories_container
+                        orientation: "vertical"
+                        spacing: dp(12)
+                        size_hint_y: None
+                        height: self.minimum_height
+                        padding: dp(8)
+
+                        # All Products Button
+                        MDButton:
+                            style: "filled"
+                            theme_bg_color: "Custom"
+                            md_bg_color: "#F5F5F5"
+                            radius: [4, 4, 4, 4]
+                            size_hint: 1, None
+                            height: dp(100)
+                            on_release: app.show_category("All Products")
+
+                            MDButtonText:
+                                text: "All Products"
+                                theme_text_color: "Custom"
+                                text_color: 0.1, 0.1, 0.1, 1
+                                font_size: "16sp"
+                                pos_hint: {"center_x": 0.5, "center_y": 0.5}
+
+                        # Drinks Button
+                        MDButton:
+                            style: "filled"
+                            theme_bg_color: "Custom"
+                            md_bg_color: "#F5F5F5"
+                            radius: [4, 4, 4, 4]
+                            size_hint: 1, None
+                            height: dp(100)
+                            on_release: app.show_category("Drinks")
+
+                            MDButtonText:
+                                text: "Drinks"
+                                theme_text_color: "Custom"
+                                text_color: 0.1, 0.1, 0.1, 1
+                                font_size: "16sp"
+                                pos_hint: {"center_x": 0.5, "center_y": 0.5}
+
+        # Center Product Display
+        MDCard:
+            size_hint_x: 0.6
+            md_bg_color: "#FFFFFF"
+            radius: [6, 6, 6, 6]
+            padding: dp(20)
+
+            MDScrollView:
+                MDGridLayout:
+                    id: products_grid
+                    cols: 3
+                    padding: dp(16)
+                    spacing: dp(16)
+                    size_hint_y: None
+                    height: self.minimum_height
+
+                    # Product Card - Coke
+                    MDCard:
+                        size_hint_y: None
+                        height: dp(180)
+                        md_bg_color: "#FFFFFF"
+                        radius: [6, 6, 6, 6]
+                        padding: dp(20)
+                        elevation: 0
+                        line_color: 0.85, 0.85, 0.85, 1
+
+                        MDBoxLayout:
+                            orientation: "vertical"
+                            spacing: dp(8)
+
+                            MDLabel:
+                                text: "Coke"
+                                halign: "center"
+                                theme_text_color: "Custom"
+                                text_color: 0.2, 0.2, 0.2, 1
+                                font_size: "20sp"
+                                size_hint_y: None
+                                height: dp(30)
+
+                            Widget:
+                                size_hint_y: 0.15
+
+                            MDLabel:
+                                text: "₱25.00"
+                                halign: "center"
+                                theme_text_color: "Custom"
+                                text_color: 0.1, 0.1, 0.1, 1
+                                font_size: "40sp"
+                                bold: True
+                                size_hint_y: None
+                                height: dp(50)
+
+                            Widget:
+                                size_hint_y: 0.15
+
+                            MDLabel:
+                                text: "Stock: 27"
+                                halign: "center"
+                                theme_text_color: "Custom"
+                                text_color: 0.5, 0.5, 0.5, 1
+                                font_size: "14sp"
+                                size_hint_y: None
+                                height: dp(20)
+
+                            Widget:
+
+        # Right Side Cart
+        MDCard:
+            id: cart_widget
+            size_hint_x: 0.25
+            md_bg_color: "#A31D1D"
+            radius: [15, 15, 15, 15]
+            padding: dp(16)
+
+            MDBoxLayout:
+                orientation: "vertical"
+                spacing: dp(16)
+
+                # Cart Header
+                MDLabel:
+                    text: "Shopping Cart"
+                    halign: "center"
+                    theme_text_color: "Custom"
+                    text_color: "#D4AF37"
+                    font_size: "20sp"
+                    bold: True
+                    size_hint_y: None
+                    height: dp(48)
+
+                # Cart Items List
+                MDScrollView:
+                    MDBoxLayout:
+                        id: cart_items
+                        orientation: "vertical"
+                        spacing: dp(8)
+                        size_hint_y: None
+                        height: self.minimum_height
+
+                # Cart Summary
+                MDBoxLayout:
+                    orientation: "vertical"
+                    size_hint_y: None
+                    height: dp(180)
+                    spacing: dp(8)
+                    padding: [0, dp(16), 0, 0]
+
+                    MDLabel:
+                        id: cart_total
+                        text: "Total: ₱0.00"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 1, 1, 1, 1
+                        font_size: "20sp"
+                        bold: True
+                        size_hint_y: None
+                        height: dp(30)
+
+                    MDLabel:
+                        text: "Payment Method:"
+                        theme_text_color: "Custom"
+                        text_color: 1, 1, 1, 1
+                        font_size: "14sp"
+                        size_hint_y: None
+                        height: dp(20)
+
+                    MDBoxLayout:
+                        orientation: "horizontal"
+                        spacing: dp(12)
+                        size_hint_y: None
+                        height: dp(40)
+
+                        MDBoxLayout:
+                            orientation: "horizontal"
+                            spacing: dp(8)
+
+                            MDCheckbox:
+                                id: cash_radio
+                                active: True
+                                size_hint_x: None
+                                width: dp(30)
+
+                            MDLabel:
+                                text: "Cash"
+                                theme_text_color: "Custom"
+                                text_color: 1, 1, 1, 1
+                                font_size: "14sp"
+                                valign: "center"
+
+                        MDBoxLayout:
+                            orientation: "horizontal"
+                            spacing: dp(8)
+
+                            MDCheckbox:
+                                id: ar_radio
+                                size_hint_x: None
+                                width: dp(30)
+
+                            MDLabel:
+                                text: "A/R"
+                                theme_text_color: "Custom"
+                                text_color: 1, 1, 1, 1
+                                font_size: "14sp"
+                                valign: "center"
+
+                    MDButton:
+                        id: checkout_button
+                        style: "filled"
+                        theme_bg_color: "Custom"
+                        md_bg_color: "#D4AF37"
+                        size_hint_y: None
+                        height: dp(50)
+                        on_release: app.checkout_with_selected_payment()
+
+                        MDButtonText:
+                            text: "Checkout"
+                            theme_text_color: "Custom"
+                            text_color: 0.3, 0.15, 0, 1
+                            font_size: "16sp"
+                            bold: True
